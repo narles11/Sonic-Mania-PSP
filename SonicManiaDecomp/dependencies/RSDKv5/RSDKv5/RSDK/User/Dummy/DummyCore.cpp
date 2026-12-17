@@ -101,8 +101,12 @@ void DummyCore::StageLoad()
 #if !RSDK_AUTOBUILD
     for (int32 v = 0; v < valueCount; ++v) AddViewableVariable(userValueNames[v], &values[v], VIEWVAR_BOOL, false, true);
 #else
-    // disable plus on autobuilds
+    // disable plus on autobuilds (PSP: unless boot.txt has "plus", see DummyCore.hpp)
+#if RETRO_PLATFORM == RETRO_PSP
+    for (int32 v = 0; v < valueCount; ++v) values[v] = ::pspPlusEnabled != 0;
+#else
     for (int32 v = 0; v < valueCount; ++v) values[v] = false;
+#endif
 #endif
 }
 

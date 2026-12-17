@@ -576,6 +576,7 @@ extern "C" {
 #include <pspthreadman.h>
 #include <psprtc.h>
 #include "RSDK/Core/PSPStubs.hpp"
+extern int pspPlusEnabled; // boot.txt "plus" (main.cpp): the Plus DLC on in a RELEASE build
 // Memory pools (KB). Measured peaks over every scene (PSP mem lines, 2026-10-07): stages 16.8MB (MSZ Encore), sound
 // effects ~11.4MB (SSZ2), temporary ~1.3MB with the capped scene entity list (Scene.cpp), strings 49KB, music 8KB (the
 // ATRAC3 tracks stream). The RAM for the bigger stage/sfx pools comes from strings/music and the screens' unused arrays.

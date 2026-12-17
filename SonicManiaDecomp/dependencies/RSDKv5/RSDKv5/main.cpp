@@ -98,6 +98,9 @@ extern "C" int pspUfoInfiniteTime = 0; // boot.txt "ufotime": the special stages
 extern "C" int pspShadowChunk = 1; // boot.txt shadowchunk=N: UFO shadows N to a 3D scene (UFO_Shadow.c; 1: each its own, as the original)
 extern "C" int pspShadowBatchOff = 0; // boot.txt "noshadowbatch": one 3D scene per shadow, as the original (to compare)
 extern "C" int pspSmogTest = 0; // boot.txt "smogtest": OOZ's smog always on (Smog.c), to measure it
+// boot.txt "plus": the Sonic Mania Plus DLC (Encore Mode, Mighty and Ray) on in a RELEASE build, which has it off by
+// default as the RSDKv5 license requires of pre-built executables (DummyCore.hpp). Builds with RELEASE=0 always have it.
+int pspPlusEnabled = 0;
 
 // Freeze report: a watchdog thread wakes once a second, and when no frame has been finished for 10 seconds (a scene
 // loads in 2-3 at most) it writes freeze.txt next to Data.psp, once a freeze: what the main thread was doing, what the
@@ -377,6 +380,8 @@ int main(int argc, char *argv[])
             pspShadowBatchOff = 1;
         if (strstr(bootArgs, "smogtest"))
             pspSmogTest = 1;
+        if (strstr(bootArgs, "plus"))
+            pspPlusEnabled = 1;
         if (strstr(bootArgs, "rotocached")) {
             extern int pspRotoUncached;
             pspRotoUncached = 0;

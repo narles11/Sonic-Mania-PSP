@@ -12,6 +12,9 @@ struct DummyCore : UserCore {
 #if !RSDK_AUTOBUILD
         // enable dlc
         for (int32 v = 0; v < valueCount; ++v) values[v] = true;
+#elif RETRO_PLATFORM == RETRO_PSP
+        // PSP: a setting, off by default (as the RSDKv5 license allows): "plus" in boot.txt (main.cpp) turns the DLC on
+        for (int32 v = 0; v < valueCount; ++v) values[v] = ::pspPlusEnabled != 0;
 #endif
     }
 
