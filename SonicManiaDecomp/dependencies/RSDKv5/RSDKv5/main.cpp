@@ -380,8 +380,9 @@ int main(int argc, char *argv[])
             pspShadowBatchOff = 1;
         if (strstr(bootArgs, "smogtest"))
             pspSmogTest = 1;
-        if (strstr(bootArgs, "plus"))
-            pspPlusEnabled = 1;
+        // (any case: "plus", "Plus", "PLUS")
+        for (const char *c = bootArgs; *c && !pspPlusEnabled; ++c)
+            pspPlusEnabled = strncasecmp(c, "plus", 4) == 0;
         if (strstr(bootArgs, "rotocached")) {
             extern int pspRotoUncached;
             pspRotoUncached = 0;
@@ -505,6 +506,8 @@ int main(int argc, char *argv[])
         RSDK::PrintLog(RSDK::PRINT_NORMAL, "PSP clock cost: sceRtcGetCurrentTick %u ns, sceKernelGetSystemTimeLow %u ns", (uint32)(t1 - t0),
                        (uint32)(t2 - t1));
     }
+    RSDK::PrintLog(RSDK::PRINT_NORMAL, "PSP Plus DLC: %s (RSDK_AUTOBUILD=%d, boot.txt %s)", (!RSDK_AUTOBUILD || pspPlusEnabled) ? "on" : "off",
+                   RSDK_AUTOBUILD, bootFile ? "read" : "not found");
     PSPStartWatchdog();
     int32 code = RSDK_main(argc, argv, (void *)LinkGameLogic);
     RSDK::PrintLog(RSDK::PRINT_NORMAL, "RSDK_main returned %d", code);
